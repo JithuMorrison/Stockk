@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Global Reset ────────────────────────────────────────────── */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  html.light {
+    color-scheme: light;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  /* Dark theme (default) */
+  html.dark body {
+    background-color: #0f1117;
+    color: #e8eaed;
+  }
+
+  /* Light theme */
+  html.light body {
+    background-color: #f8fafc;
+    color: #1e293b;
+  }
+
+  /* Light theme overrides for component tokens */
+  html.light .bg-terminal-bg { background-color: #f8fafc; }
+  html.light .bg-terminal-panel { background-color: #ffffff; }
+  html.light .bg-terminal-card { background-color: #f1f5f9; }
+  html.light .bg-terminal-card-hover { background-color: #e2e8f0; }
+  html.light .border-terminal-border { border-color: rgba(0,0,0,0.08); }
+  html.light .border-terminal-border-strong { border-color: rgba(0,0,0,0.14); }
+  html.light .text-txt-primary { color: #1e293b; }
+  html.light .text-txt-secondary { color: #64748b; }
+  html.light .text-txt-tertiary { color: #94a3b8; }
+  html.light .hover\:bg-terminal-card:hover { background-color: #f1f5f9; }
+  html.light .hover\:bg-terminal-card-hover:hover { background-color: #e2e8f0; }
+  html.light .hover\:bg-terminal-card\/50:hover { background-color: rgba(241,245,249,0.5); }
+
+  /* Tabular numbers for prices */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" on;
+  }
+}
+
+/* ── Scrollbar Styling ───────────────────────────────────────── */
+@layer components {
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 4px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.25);
+  }
+
+  html.light .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.12);
+  }
+
+  html.light .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.25);
+  }
+
+  /* Wider, always-visible scrollbar for panels like Watchlist */
+  .scrollbar-visible::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  .scrollbar-visible::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 4px;
+  }
+
+  .scrollbar-visible::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .scrollbar-visible::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+
+  html.light .scrollbar-visible::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.02);
+  }
+
+  html.light .scrollbar-visible::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+  }
+
+  html.light .scrollbar-visible::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.3);
+  }
+
+  /* Hidden scrollbar (still scrollable, but no visible track) */
+  .scrollbar-hidden::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    display: none;
+  }
+
+  .scrollbar-hidden {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* ── Custom Animations ───────────────────────────────────────── */
+@layer utilities {
+  .animation-play-state-paused {
+    animation-play-state: paused;
+  }
+
+  /* Ensure SVGs don't overflow */
+  svg {
+    overflow: visible;
+  }
+}
+
+/* ── Selection styling ───────────────────────────────────────── */
+::selection {
+  background-color: rgba(59, 130, 246, 0.3);
+  color: #e8eaed;
+}
+
+html.light ::selection {
+  background-color: rgba(59, 130, 246, 0.2);
+  color: #1e293b;
+}
+
+/* ── Focus outline ───────────────────────────────────────────── */
+*:focus-visible {
+  outline: none;
+}
+
+/* ── Input number spin buttons ───────────────────────────────── */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
