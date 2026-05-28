@@ -36,10 +36,7 @@ A professional, real-time stock market dashboard for Indian NSE/BSE markets, pow
 ### Prerequisites
 
 1. **Node.js** v18+
-2. **Fyers API Credentials** — Register at [myapi.fyers.in](https://myapi.fyers.in)
-   - Create an app to get your **Client ID** (App ID)
-   - Note your **Secret Key**
-   - Set the redirect URL to `http://localhost:5173/callback`
+2. **Python**
 
 ### Setup
 
@@ -58,10 +55,6 @@ cp .env.example .env
 # Start development server
 npm run dev
 ```
-
-### Demo Mode
-
-You can use the app without Fyers credentials by clicking **"Continue in Demo Mode"** on the login screen. Chart data will not load, but the UI is fully interactive.
 
 ## 📁 Project Structure
 
@@ -91,6 +84,7 @@ src/
 | `L`     | Line chart                               |
 | `H`     | Heikin-Ashi chart                        |
 | `←` `→` | Pan chart left/right                     |
+| `↑` `↓` | Zoom out/in                              |
 
 ## 🏗 Build for Production
 
@@ -98,10 +92,6 @@ src/
 npm run build
 npm run preview
 ```
-
-## ⚠️ Security Note
-
-This app stores API credentials client-side (in `.env` and `localStorage`). For production use, implement a backend proxy to handle the OAuth token exchange securely.
 
 ## 📄 License
 
